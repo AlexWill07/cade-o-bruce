@@ -60,6 +60,21 @@ footer{font-size:14px;opacity:.75}
  #card{border-radius:22px}
  .dpad{flex-direction:column;padding:0}
 }
+@media (orientation:portrait) and (max-width:700px){
+ #app{padding:max(10px,env(safe-area-inset-top)) 6px max(10px,env(safe-area-inset-bottom));justify-content:center;gap:10px}
+ header{justify-content:center;text-align:center}
+ header p{display:none}
+ h1{font-size:34px}
+ #console{--reserve:0px;padding:6px 6px 18px;border-radius:14px 14px 40px 14px;gap:22px 10px}
+ #bezel{padding:4px;border-radius:8px 8px 18px 8px}
+ #view{width:100%}
+ .pad{width:84px;height:84px}
+ #bj{width:104px;height:104px;font-size:22px}
+ #card>div{padding:.7em .9em .9em}
+ #card h2{font-size:24px}
+ #card p{font-size:15px}
+ footer{text-align:center;font-size:15px;opacity:.85}
+}
 @media (prefers-reduced-motion:reduce){#banner{animation:none}}
 </style>
 </head>
@@ -92,7 +107,7 @@ footer{font-size:14px;opacity:.75}
  <button class="pad" id="bj">Pular</button>
  <div id="card"><div><h2 id="ch">Cadê o Bruce?</h2><p id="ct">Carregando…</p><button id="cb">Começar</button></div></div>
 </section>
-<footer>No computador: setas ou A e D para andar, espaço para pular. No celular, fica melhor com a tela deitada.</footer>
+<footer>📱 Dica: vire o celular de lado para a tela ficar maior. No computador: setas ou A e D para andar, espaço para pular.</footer>
 </main>
 <script>
 {
@@ -387,7 +402,8 @@ function banner(s){const b=$('banner');b.textContent=s;b.hidden=false;b.style.an
 function showLetter(){const L=$('letter');L.hidden=false;L.scrollTop=0;$('lb').focus({preventScroll:true});SFX.paw&&SFX.paw()}
 $('lb').addEventListener('click',()=>{$('letter').hidden=true;bones=0;paws=0;playTime=0;home=null;startIntro()});
 function card(h,txt,btn,fn){$('ch').textContent=h;$('ct').textContent=txt;$('cb').textContent=btn;cardFn=fn;$('card').hidden=false;if(state==='play')state='card';$('talk').hidden=true;talking=null}
-$('cb').addEventListener('click',()=>{initAudio();$('card').hidden=true;$('cb').blur();const f=cardFn;cardFn=null;jp=false;if(f)f()});
+let triedFS=false;function goFull(){if(triedFS||!matchMedia('(pointer:coarse)').matches)return;triedFS=true;const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r){try{const q=r.call(d);if(q&&q.then)q.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}}
+$('cb').addEventListener('click',()=>{goFull();initAudio();$('card').hidden=true;$('cb').blur();const f=cardFn;cardFn=null;jp=false;if(f)f()});
 let intro=null,home=null;
 function startHome(){load(0);lv.ents=[];lv.doorOpen=1;p.hidden=1;
  const cast=[{k:'girl',w:13},{k:'dog',w:21},{k:'npc',n:0,w:13},{k:'npc',n:1,w:13},{k:'npc',n:2,w:12},{k:'part',n:2,w:14},{k:'npc',n:3,w:13},{k:'pet',n:3,w:16},{k:'npc',n:4,w:12},{k:'part',n:4,w:14},{k:'pet',n:4,w:22}];
